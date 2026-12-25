@@ -2,7 +2,7 @@ replicaCount: 2
 
 image:
   repository: 232680382629.dkr.ecr.ap-south-1.amazonaws.com/petclinic
-  tag: "v1"
+  tag: "v2"
   pullPolicy: IfNotPresent
 
 containerPort: 8080
