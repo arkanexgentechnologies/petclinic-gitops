@@ -5,6 +5,9 @@ metadata:
   name: {{ .Release.Name }}
   labels:
     app: {{ .Release.Name }}
+    tags.datadoghq.com/env: {{ .Values.datadog.env | quote }}
+    tags.datadoghq.com/service: {{ .Values.datadog.service | quote }}
+    tags.datadoghq.com/version: {{ .Values.datadog.version | quote }}
 
 spec:
   replicas: {{ .Values.replicaCount }}
@@ -23,6 +26,9 @@ spec:
     metadata:
       labels:
         app: {{ .Release.Name }}
+        tags.datadoghq.com/env: {{ .Values.datadog.env | quote }}
+        tags.datadoghq.com/service: {{ .Values.datadog.service | quote }}
+        tags.datadoghq.com/version: {{ .Values.datadog.version | quote }}
 
     spec:
       affinity:
@@ -41,6 +47,14 @@ spec:
           image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
 
           imagePullPolicy: {{ .Values.image.pullPolicy }}
+
+          env:
+            - name: DD_ENV
+              value: {{ .Values.datadog.env | quote }}
+            - name: DD_SERVICE
+              value: {{ .Values.datadog.service | quote }}
+            - name: DD_VERSION
+              value: {{ .Values.datadog.version | quote }}
 
           ports:
             - containerPort: {{ .Values.containerPort }}
